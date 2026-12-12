@@ -47,12 +47,15 @@ jobs:
             os: macos-latest
             platform: darwin
             arch: x64
+          # Pinned to 24.04. ubuntu-latest moved to 26.04, whose newer rpmbuild
+          # runs %install from a subfolder, and maker-rpm's `cp -r usr/*` then
+          # finds nothing.
           - name: Linux x64
-            os: ubuntu-latest
+            os: ubuntu-24.04
             platform: linux
             arch: x64
           - name: Linux arm64
-            os: ubuntu-latest
+            os: ubuntu-24.04
             platform: linux
             arch: arm64
 
